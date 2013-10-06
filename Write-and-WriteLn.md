@@ -1,6 +1,6 @@
 Write and WriteLn are both Magic methods.
 
-for each parameter you pass them they call ```_write(ToString(param));```.
+For each parameter you pass them they call ```_write(ToString(param));```.
 
 Then WriteLn will call ```_writeln();```
 
