@@ -115,7 +115,7 @@ end;
 
 Example: 
 
-```
+```pascal
 var
   SimbaIcon: TColorTolerance;
   TPA: TPointArray;
@@ -130,4 +130,3 @@ begin
 end.
 ```
 
-...
