@@ -7,73 +7,70 @@ The colorfinding concept has been changed after Simba 1.4, this new system adds 
  
 ## Colorspaces and distance metrics
 
-- **RGB distance**:
+### **RGB distance**:
+> $$
+> \begin{flalign}
+> & d=\sqrt{\Delta R^2 + \Delta G^2 + \Delta B^2} &
+> \end{flalign}
+> $$
 
-$$
-\begin{flalign}
-& d=\sqrt{\Delta R^2 + \Delta G^2 + \Delta B^2} &
-\end{flalign}
-$$
+### **HSL distance**: 
+> $$
+> \begin{flalign}
+> &h =
+>   \begin{cases}
+>     360-\Delta H  & \quad \text{if } \Delta H \geq 180\\\
+>     \Delta H  & \quad \text{ otherwise}
+>   \end{cases} &\\\\
+> &d =\sqrt{(h * max(S_{1}, S_{2}) / 100)^2 + \Delta S^2 + \Delta L^2}&
+> \end{flalign}
+> $$
 
-- **HSL distance**: 
+### **HSV distance**:
+> $$
+> \begin{flalign}
+> & h =
+>   \begin{cases}
+>     360-\Delta H  & \quad \text{if } \Delta H \geq 180\\\
+>     \Delta H  & \quad \text{ otherwise}
+>   \end{cases} & \\\\ 
+> & d =\sqrt{(h * max(S_{1}, S_{2}) / 100)^2 + \Delta S^2 + \Delta V^2} &
+> \end{flalign}
+> $$
 
-$$
-\begin{flalign}
-&h =
-  \begin{cases}
-    360-\Delta H  & \quad \text{if } \Delta H \geq 180\\\
-    \Delta H  & \quad \text{ otherwise}
-  \end{cases} &\\\\
-&d =\sqrt{(h * max(S_{1}, S_{2}) / 100)^2 + \Delta S^2 + \Delta L^2}&
-\end{flalign}
-$$
+### **XYZ distance**:
+> $$
+> \begin{flalign}
+> & d = \sqrt{\Delta X^2 + \Delta Y^2 + \Delta Z^2} &
+> \end{flalign}
+> $$
 
-- **HSV distance**:
+### **LAB distance**:
+> $$
+> \begin{flalign}
+> & d=\sqrt{\Delta L^2 + \Delta A^2 + \Delta B^2} &
+> \end{flalign}
+> $$
 
-$$
-\begin{flalign}
-& h =
-  \begin{cases}
-    360-\Delta H  & \quad \text{if } \Delta H \geq 180\\\
-    \Delta H  & \quad \text{ otherwise}
-  \end{cases} & \\\\ 
-& d =\sqrt{(h * max(S_{1}, S_{2}) / 100)^2 + \Delta S^2 + \Delta V^2} &
-\end{flalign}
-$$
+### LCH distance:
+> $$
+> \begin{flalign}
+> & h =
+>   \begin{cases}
+>     360-\Delta H  & \quad \text{if } \Delta H \geq 180\\\
+>     \Delta H  & \quad \text{ otherwise}
+>   \end{cases} & \\\\
+> & d =\sqrt{\Delta L^2 + \Delta C^2 + (h * max(S_{1}, S_{2}) / 100)^2} &
+> \end{flalign}
+> $$
 
-- **XYZ distance**:
+### **DeltaE distance**:
 
-$$
-\begin{flalign}
-& d = \sqrt{\Delta X^2 + \Delta Y^2 + \Delta Z^2} &
-\end{flalign}
-$$
+> See: https://en.wikipedia.org/wiki/Color_difference#CIE94 
 
-- **LAB distance**:
+&nbsp;
 
-$$
-\begin{flalign}
-& d=\sqrt{\Delta L^2 + \Delta A^2 + \Delta B^2} &
-\end{flalign}
-$$
-
-- **LCH distance**:
-```math
-\begin{flalign}
-& h =
-  \begin{cases}
-    360-\Delta H  & \quad \text{if } \Delta H \geq 180\\\
-    \Delta H  & \quad \text{ otherwise}
-  \end{cases} & \\\\
-& d =\sqrt{\Delta L^2 + \Delta C^2 + (h * max(S_{1}, S_{2}) / 100)^2} &
-\end{flalign}
-```
-
-- **DeltaE distance**:\
-See: https://en.wikipedia.org/wiki/Color_difference#CIE94 
-
-
-***Note:*** $\Delta H$ *is set to zero if one of the two colors has no chromaticity.*
+***Note:*** $\Delta H$ *is set to zero if one of the two colors has no chromaticity or saturation.*
 
 However this alone does not describe how the distance is presented to the scripter in any Finder-method. The distance is converted to a percentage in methods related to finding a set of colors on the screen. So you will work with a range that goes from `0` to `100`. Where `100` would be a completely different color than what you want.\
 This is done to make it simpler to get going with Simba. So no matter colorspace, or distance measurement your tolerance-range is `0..100`.
