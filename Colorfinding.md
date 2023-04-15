@@ -4,8 +4,7 @@ The colorfinding concept has been changed after Simba 1.4, this new system adds 
 
 *** 
 
-&nbsp;  
-
+ 
 ## Colorspaces and distance metrics
 
 - **RGB distance**: \
