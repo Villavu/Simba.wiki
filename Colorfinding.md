@@ -103,7 +103,7 @@ finder.FindColor(Color: TColorTolerance; Bounds: TBox = [-1,-1,-1,-1]): TPointAr
 ```
 This method takes all the color related search data as a single parameter, in a format that can be stored as a variable. This way you can more easily set up several different objects to search for depending on some input.
 
-The TColorTolerance is defined as:
+`TColorTolerance` is defined as:
 ```pascal
 TColorTolerance = record 
   Color: TColor; 
