@@ -60,7 +60,7 @@ The colorfinding concept has been changed after Simba 1.4, this new system adds 
 >     360-\Delta H  & \quad \text{if } \Delta H \geq 180\\\
 >     \Delta H  & \quad \text{ otherwise}
 >   \end{cases} & \\\\
-> & d =\sqrt{\Delta L^2 + \Delta C^2 + (h * max(S_{1}, S_{2}) / 100)^2} &
+> & d =\sqrt{\Delta L^2 + \Delta C^2 + (h * max(C_{1}, C_{2}) / 100)^2} &
 > \end{flalign}
 > $$
 
