@@ -1,4 +1,4 @@
-# Colorfinding with Simba 1.5
+# Colorfinding with Simba 2.0
 
 The colorfinding concept has been changed after Simba 1.4, this new system adds several new mechanisms to aid you when you automate tasks using Simba.
 
@@ -113,7 +113,7 @@ Basically implying that if green is quite different, we don't really care. Howev
 
 ## Methods
 ```pascal
-finder.FindColor(Color: TColor; Tolerance: Single; ColorSpace: EColorSpace; Multipliers: TChannelMultipliers; Bounds: TBox = [-1,-1,-1,-1]): TPointArray;
+Target.FindColor(Color: TColor; Tolerance: Single; ColorSpace: EColorSpace; Multipliers: TChannelMultipliers; Bounds: TBox = [-1,-1,-1,-1]): TPointArray;
 ```
 
 Takes all the input as individual parameters: 
@@ -126,7 +126,7 @@ Takes all the input as individual parameters:
 ***
 
 ```pascal
-finder.FindColor(Color: TColor; Tolerance: Single: Bounds: TBox = [-1,-1,-1,-1]): TPointArray;
+Target.FindColor(Color: TColor; Tolerance: Single: Bounds: TBox = [-1,-1,-1,-1]): TPointArray;
 ```
 This method takes no adjusters for colorspace and multipliers, and uses whatever is default: 
 - `Color`, the color to search for as an Integer 
@@ -136,7 +136,7 @@ This method takes no adjusters for colorspace and multipliers, and uses whatever
 ***
 
 ```pascal
-finder.FindColor(Color: TColorTolerance; Bounds: TBox = [-1,-1,-1,-1]): TPointArray; 
+Target.FindColor(Color: TColorTolerance; Bounds: TBox = [-1,-1,-1,-1]): TPointArray; 
 ```
 This method takes all the color related search data as a single parameter, in a format that can be stored as a variable. This way you can more easily set up several different objects to search for depending on some input.
 
@@ -159,7 +159,7 @@ var
 begin
   SimbaIcon := ColorTolerance($1044BE, 10.592, EColorSpace.HSL, [1.073, 1.138, 0.791]);
   
-  TPA := finder.FindColor(SimbaIcon, [0,0,400,400]);
+  TPA := Target.FindColor(SimbaIcon, [0,0,400,400]);
   if Length(TPA) > 0 then
   begin
     WriteLn('Found: ', Length(TPA), ' points');
